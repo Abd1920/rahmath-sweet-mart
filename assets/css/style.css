@@ -95,6 +95,12 @@ body {
     background-clip: padding-box;
     border-radius: 10px;
     position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .product-card .card-body {
@@ -141,6 +147,58 @@ body {
 
 #maskat {
     background: linear-gradient(to right, #fff8e1, #fff3e0);
+}
+
+/* New CSS for See More functionality */
+.hidden-product {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.hidden-product.show {
+    opacity: 1;
+    transform: translateY(0);
+    display: block !important;
+}
+
+.see-more-btn,
+.see-less-btn {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.see-more-btn:hover {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.see-less-btn:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Animation for smooth reveal */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-reveal {
+    animation: slideUp 0.6s ease forwards;
 }
 
 #rawa-sweets {
@@ -199,7 +257,7 @@ body {
 }
 
 /* Testimonial Section */
-section#testimonials {
+section #testimonials {
     background-color: #fefefe !important;
     padding: 60px 0 !important;
 }
@@ -215,7 +273,7 @@ section#testimonials {
     font-size: 1.25rem;
     font-style: italic;
     color: #555;
-    margin-bottom: 15px;
+    margin-bottom: 35px;
 }
 
 .testimonials img {
@@ -226,8 +284,10 @@ blockquote {
     padding: 1.5rem;
     background-color: #ffffff;
     border-left: 5px solid #e67e22;
+    border-right: 5px solid #e67e22;
     border-radius: 0.5rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 0;
 }
 
 .blockquote-footer {
@@ -247,36 +307,70 @@ blockquote {
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0.9;
-    transition: opacity 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(248, 180, 0, 0.3);
 }
 
 .carousel-control-prev-icon:hover,
 .carousel-control-next-icon:hover {
     opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(248, 180, 0, 0.4);
 }
 
 /* Optional: Positioning for better UX */
 .carousel-control-prev {
-    left: -2rem;
+    left: -3rem;
 }
 
 .carousel-control-next {
-    right: -2rem;
+    right: -3rem;
 }
 
-/* Carousel Indicators (dots) */
+/* Carousel Indicators (dots) - FIXED POSITIONING */
+.carousel-indicators {
+    position: absolute !important;
+    bottom: 18px !important;
+    margin-bottom: 0 !important;
+    margin-top: 30px !important;
+    justify-content: center;
+    padding: 0;
+}
+
 .carousel-indicators [data-bs-target] {
     background-color: #f8b400;
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    margin: 0 6px;
-    opacity: 0.6;
-    transition: opacity 0.3s ease;
+    margin: 0 8px;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    border: 2px solid #f8b400;
+    box-shadow: 0 2px 8px rgba(248, 180, 0, 0.2);
 }
 
 .carousel-indicators .active {
     opacity: 1;
+    transform: scale(1.2);
+    background-color: #e67e22;
+    border-color: #e67e22;
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4);
+}
+
+.carousel-indicators [data-bs-target]:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+/* Enhanced Carousel Container */
+.testimonial-carousel-container {
+    position: relative;
+    padding: 20px 0;
+}
+
+/* Add breathing space around the carousel */
+#testimonialCarousel {
+    padding-bottom: 20px;
 }
 
 #about ul {
@@ -321,6 +415,43 @@ footer {
     padding: 20px 0;
 }
 
+footer a {
+    text-decoration: none !important;
+}
+
+footer a:hover {
+    text-decoration: none !important;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .carousel-control-prev {
+        left: -1rem;
+    }
+
+    .carousel-control-next {
+        right: -1rem;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 35px;
+        height: 35px;
+        padding: 8px;
+    }
+
+    .carousel-indicators {
+        margin-top: 25px !important;
+    }
+
+    .carousel-indicators [data-bs-target] {
+        width: 12px;
+        height: 12px;
+        margin: 0 6px;
+    }
+}
+
 @media (max-width: 576px) {
     .card-title {
         font-size: 16px;
@@ -333,5 +464,15 @@ footer {
     .btn {
         font-size: 14px;
         padding: 6px 12px;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        display: none;
+        /* Hide arrows on very small screens */
+    }
+
+    .carousel-indicators {
+        margin-top: 20px !important;
     }
 }
