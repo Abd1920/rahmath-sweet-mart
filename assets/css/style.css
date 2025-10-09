@@ -65,24 +65,48 @@ body {
 
 .hero {
     position: relative;
-    background: url('hero.jpg') no-repeat center center/cover;
+    background: linear-gradient(135deg, rgba(170, 126, 94, 0.8) 0%, rgba(107, 59, 39, 0.9) 100%), url('hero.jpg') no-repeat center center/cover;
     color: rgb(255, 255, 255);
     padding: 300px 0;
     text-align: center;
 }
 
 .hero::before {
-    content: "";
+    content: '';
     position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.3);
-    z-index: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(248, 180, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(230, 126, 34, 0.1) 0%, transparent 50%);
+    animation: backgroundShift 10s ease-in-out infinite alternate;
 }
 
-.hero h1,
+.hero .container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s ease-out;
+    line-height: 1.2;
+}
+
 .hero p {
+    font-weight: 500;
+    margin-bottom: 1.5rem;
     position: relative;
     z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s ease-out;
+    line-height: 1.2;
 }
 
 .product-card {
@@ -421,58 +445,4 @@ footer a {
 
 footer a:hover {
     text-decoration: none !important;
-}
-
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .carousel-control-prev {
-        left: -1rem;
-    }
-
-    .carousel-control-next {
-        right: -1rem;
-    }
-
-    .carousel-control-prev-icon,
-    .carousel-control-next-icon {
-        width: 35px;
-        height: 35px;
-        padding: 8px;
-    }
-
-    .carousel-indicators {
-        margin-top: 25px !important;
-    }
-
-    .carousel-indicators [data-bs-target] {
-        width: 12px;
-        height: 12px;
-        margin: 0 6px;
-    }
-}
-
-@media (max-width: 576px) {
-    .card-title {
-        font-size: 16px;
-    }
-
-    .card-text {
-        font-size: 13px;
-    }
-
-    .btn {
-        font-size: 14px;
-        padding: 6px 12px;
-    }
-
-    .carousel-control-prev,
-    .carousel-control-next {
-        display: none;
-        /* Hide arrows on very small screens */
-    }
-
-    .carousel-indicators {
-        margin-top: 20px !important;
-    }
 }

@@ -148,3 +148,76 @@ if (testimonialCarousel) {
     ride: 'carousel'
   });
 }
+
+// Close navbar when clicking outside on mobile
+document.addEventListener('DOMContentLoaded', function() {
+    const navbar = document.getElementById('navbarNav');
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    // Close navbar when clicking any nav link
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 992) { // Only on mobile/tablet
+                const bsCollapse = new bootstrap.Collapse(navbar, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+        });
+    });
+    
+    // Close navbar when clicking outside
+    document.addEventListener('click', function(event) {
+        const isClickInsideNavbar = navbar.contains(event.target);
+        const isClickOnToggler = navbarToggler.contains(event.target);
+        const isNavbarOpen = navbar.classList.contains('show');
+        
+        if (!isClickInsideNavbar && !isClickOnToggler && isNavbarOpen && window.innerWidth <= 992) {
+            const bsCollapse = new bootstrap.Collapse(navbar, {
+                toggle: false
+            });
+            bsCollapse.hide();
+        }
+    });
+    
+    // Close navbar on scroll (optional)
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+        if (window.innerWidth <= 992) {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (currentScroll > lastScrollTop && navbar.classList.contains('show')) {
+                // Scrolling down - close navbar
+                const bsCollapse = new bootstrap.Collapse(navbar, {
+                    toggle: false
+                });
+                bsCollapse.hide();
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        }
+    });
+});
+
+// Existing scroll functionality for banner and navbar
+window.addEventListener('scroll', function () {
+    const banner = document.getElementById('shippingBanner');
+    const navbar = document.getElementById('mainNavbar');
+
+    if (window.scrollY > 50) {
+        banner.style.top = '-40px';
+        if (window.innerWidth > 768) {
+            navbar.style.top = '0';
+        }
+    } else {
+        banner.style.top = '0';
+        if (window.innerWidth > 768) {
+            navbar.style.top = '40px';
+        } else if (window.innerWidth > 576) {
+            navbar.style.top = '40px';
+        } else {
+            navbar.style.top = '45px';
+        }
+    }
+});
